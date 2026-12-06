@@ -27,3 +27,5 @@ dist-ssr
 *firebase-adminsdk*.json
 serviceAccount*.json
 scripts/backup/
+.vercel
+.env*
