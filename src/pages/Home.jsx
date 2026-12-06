@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { ArrowDown, Search } from 'lucide-react';
 import KineticWord from '../components/KineticWord';
-import BookCard, { CardSkeleton } from '../components/BookCard';
+import BookCard from '../components/BookCard';
 import { Marquee } from '../components/Chrome';
 import { Lamp, SetSquare, Compass, Fineliner } from '../components/Tools';
 
@@ -11,7 +11,7 @@ const MANIFESTO =
 const normalize = (s = '') =>
   String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export default function Home({ books, loading, error, onAdd }) {
+export default function Home({ books, onAdd }) {
   const heroRef = useRef(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('destacados');
@@ -143,15 +143,7 @@ export default function Home({ books, loading, error, onAdd }) {
           </label>
         </div>
 
-        {error ? (
-          <p className="empty">No pudimos cargar el catálogo. Revisá tu conexión y recargá la página.</p>
-        ) : loading ? (
-          <div className="grid">
-            {Array.from({ length: 8 }, (_, i) => (
-              <CardSkeleton key={i} />
-            ))}
-          </div>
-        ) : visible.length === 0 ? (
+        {visible.length === 0 ? (
           <div className="empty">
             <p className="serif">Ningún título coincide con “{query}”.</p>
             <button className="btn btn--ghost" onClick={() => { setQuery(''); setCategory('Todos'); }}>
@@ -180,7 +172,7 @@ export default function Home({ books, loading, error, onAdd }) {
       <section className="pillars">
         {[
           ['Curaduría', 'Un colectivo de arquitectos y diseñadores elige cada título del catálogo.'],
-          ['Pago seguro', 'Pagás con Mercado Pago: tarjetas, transferencia o dinero en cuenta.'],
+          ['Todos los medios de pago', 'Tarjetas de crédito y débito, transferencia o efectivo: elegí cómo pagar.'],
           ['Asesoramiento', '¿Buscás algo puntual para tu tesis o tu estudio? Escribinos y te orientamos.'],
         ].map(([t, d]) => (
           <article key={t} className="pillar reveal">

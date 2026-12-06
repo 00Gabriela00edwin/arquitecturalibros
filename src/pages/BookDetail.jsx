@@ -3,28 +3,26 @@ import { ArrowLeft, Plus } from 'lucide-react';
 import BookCard from '../components/BookCard';
 import { price, coverName } from '../lib/format';
 
-export default function BookDetail({ books, loading, onAdd }) {
+export default function BookDetail({ books, onAdd }) {
   const { id } = useParams();
   const book = books.find((b) => b.id === id);
 
   if (!book) {
     return (
       <section className="page page--center">
-        {loading ? (
-          <div className="detail-loading" aria-label="Cargando libro" />
-        ) : (
-          <>
-            <title>Libro no encontrado | Archi-Books</title>
-            <h1 className="display">404</h1>
-            <p className="serif">Este libro no está en el catálogo.</p>
-            <Link to="/" className="btn btn--ghost">Volver al catálogo</Link>
-          </>
-        )}
+        <title>Libro no encontrado | Archi-Books</title>
+        <h1 className="display">404</h1>
+        <p className="serif">Este libro no está en el catálogo.</p>
+        <Link to="/" className="btn btn--ghost">Volver al catálogo</Link>
       </section>
     );
   }
 
-  const related = books.filter((b) => b.id !== book.id).slice(0, 4);
+  // Relacionados: primero los de la misma categoría
+  const related = books
+    .filter((b) => b.id !== book.id)
+    .sort((a, b) => (b.category === book.category) - (a.category === book.category))
+    .slice(0, 4);
 
   return (
     <>
@@ -58,7 +56,7 @@ export default function BookDetail({ books, loading, onAdd }) {
             <div><dt>Autor</dt><dd>{book.author || '—'}</dd></div>
             {book.year && <div><dt>Año</dt><dd>{book.year}</dd></div>}
             {book.pages && <div><dt>Páginas</dt><dd>{book.pages}</dd></div>}
-            <div><dt>Pago</dt><dd>Mercado Pago</dd></div>
+            <div><dt>Pago</dt><dd>Todos los medios</dd></div>
           </dl>
         </div>
       </section>

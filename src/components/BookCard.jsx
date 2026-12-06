@@ -38,14 +38,3 @@ export default function BookCard({ book, index, onAdd }) {
   );
 }
 
-export function CardSkeleton() {
-  return (
-    <div className="card card--skeleton" aria-hidden="true">
-      <div className="card-cover" />
-      <div className="card-body">
-        <span />
-        <span />
-      </div>
-    </div>
-  );
-}

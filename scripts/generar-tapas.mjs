@@ -1,9 +1,9 @@
 // Genera las tapas ilustradas (SVG) de los libros de demostración.
 // Uso:  node scripts/generar-tapas.mjs
-// Lee scripts/libros-demo.json y escribe public/covers/<id>.svg
+// Lee src/data/libros.json y escribe public/covers/<id>.svg
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const books = JSON.parse(readFileSync(new URL('./libros-demo.json', import.meta.url), 'utf8'));
+const books = JSON.parse(readFileSync(new URL('../src/data/libros.json', import.meta.url), 'utf8'));
 const outDir = new URL('../public/covers/', import.meta.url);
 mkdirSync(outDir, { recursive: true });
 

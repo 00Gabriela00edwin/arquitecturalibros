@@ -95,6 +95,7 @@ export function Footer() {
         <div>
           <p className="eyebrow">Archi-Books</p>
           <p className="footer-lead">Curaduría de libros para mentes estructurales.</p>
+          <p className="footer-pay">Aceptamos todos los medios de pago</p>
         </div>
         <div>
           <p className="eyebrow">Contacto</p>

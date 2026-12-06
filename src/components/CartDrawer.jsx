@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Minus, Plus, Lock, Loader } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { X, Minus, Plus, ArrowRight, Loader } from 'lucide-react';
 import { price } from '../lib/format';
-import { startCheckout } from '../lib/checkout';
 
-// Cambiar a false cuando la tienda cobre de verdad (con credenciales de producción).
-const DEMO_MODE = true;
+const PAYMENT_METHODS = ['Crédito', 'Débito', 'Transferencia', 'Efectivo'];
 
 export default function CartDrawer({ open, onClose, cart }) {
-  const { cart: items, update, remove, total, count } = cart;
+  const { cart: items, update, remove, clear, total, count } = cart;
   const [paying, setPaying] = useState(false);
-  const [error, setError] = useState('');
   const closeRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!open) return;
@@ -26,16 +25,16 @@ export default function CartDrawer({ open, onClose, cart }) {
     };
   }, [open, onClose]);
 
-  const pay = async () => {
-    setError('');
+  // Plantilla: el pedido se confirma en la página /pedido.
+  // Acá se conecta la pasarela de pago que elija cada tienda.
+  const checkout = () => {
     setPaying(true);
-    try {
-      window.location.href = await startCheckout(items);
-    } catch (err) {
-      console.error('Error al iniciar el pago:', err);
-      setError('No pudimos conectar con Mercado Pago. Intentá de nuevo en unos segundos.');
+    setTimeout(() => {
+      clear();
       setPaying(false);
-    }
+      onClose();
+      navigate('/pedido', { viewTransition: true });
+    }, 900);
   };
 
   return (
@@ -87,21 +86,20 @@ export default function CartDrawer({ open, onClose, cart }) {
                 <span>Total</span>
                 <strong>{price(total)}</strong>
               </div>
-              <p className="drawer-note">Impuestos incluidos. El pago se procesa en Mercado Pago.</p>
-              {DEMO_MODE && (
-                <p className="drawer-demo">
-                  <span>Demo</span> Integración de Mercado Pago en modo prueba: no se realizan cobros reales.
-                </p>
-              )}
-              {error && <p className="drawer-error" role="alert">{error}</p>}
-              <button className="btn btn--accent btn--block" onClick={pay} disabled={paying}>
+              <p className="drawer-note">Impuestos incluidos. Aceptamos todos los medios de pago.</p>
+              <ul className="pay-methods" aria-label="Medios de pago">
+                {PAYMENT_METHODS.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+              <button className="btn btn--accent btn--block" onClick={checkout} disabled={paying}>
                 {paying ? (
                   <>
-                    <Loader size={18} className="spin" /> Conectando…
+                    <Loader size={18} className="spin" /> Procesando…
                   </>
                 ) : (
                   <>
-                    <Lock size={16} /> Pagar {price(total)}
+                    Finalizar compra <ArrowRight size={18} />
                   </>
                 )}
               </button>

@@ -933,24 +933,6 @@
   scale: 0.9;
 }
 
-.card--skeleton .card-cover,
-.card--skeleton .card-body span {
-  background: linear-gradient(100deg, var(--paper-2) 30%, #f3f0ea 50%, var(--paper-2) 70%) 0 0 / 300% 100%;
-  animation: shimmer 1.4s linear infinite;
-}
-.card--skeleton .card-body span {
-  display: block;
-  height: 1rem;
-  width: 80%;
-}
-.card--skeleton .card-body span + span {
-  width: 45%;
-}
-@keyframes shimmer {
-  to {
-    background-position: -150% 0;
-  }
-}
 
 .empty {
   display: grid;
@@ -1107,14 +1089,6 @@
 .detail-specs dd {
   margin-top: 0.25rem;
   font-weight: 600;
-}
-.detail-loading {
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
 }
 
 /* Transiciones entre páginas (View Transitions API) */
@@ -1419,34 +1393,6 @@
   font-size: 0.8rem;
   color: var(--muted);
 }
-.drawer-demo {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px dashed var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-.drawer-demo span {
-  flex: none;
-  padding: 0.1rem 0.45rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.drawer-error {
-  margin-bottom: 1rem;
-  padding: 0.75rem;
-  background: #ffe3d6;
-  border-left: 3px solid var(--accent);
-  font-size: 0.85rem;
-}
 
 /* ---------- Toast ---------- */
 .toast {
@@ -1636,13 +1582,6 @@
   }
 }
 
-.success--pending .display {
-  color: var(--ink);
-}
-.success--failed .display {
-  color: var(--muted);
-}
-
 /* ==========================================================================
    Instrumentos de dibujo
    ========================================================================== */
@@ -1725,9 +1664,6 @@
 }
 .card:nth-child(3n) .card-cover::after {
   --tape: -1deg;
-}
-.card--skeleton .card-cover::after {
-  display: none;
 }
 
 /* Compás en el manifiesto: gira al hacer scroll */
@@ -1922,4 +1858,34 @@
   .plumb-level {
     display: none;
   }
+}
+
+/* ---------- Medios de pago ---------- */
+.pay-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.pay-methods li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.footer-pay {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.success-demo {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
 }

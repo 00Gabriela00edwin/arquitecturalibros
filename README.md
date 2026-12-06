@@ -1,16 +1,44 @@
-# React + Vite
+# Archi-Books: plantilla de tienda de libros de arquitectura
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda online para librerías y editoriales de arquitectura, con identidad de taller de dibujo: tipografía gigante animada, navegación con forma de regla T, cajetín de plano, lámpara de arquitecto, plomada como indicador de scroll e instrumentos de dibujo.
 
-Currently, two official plugins are available:
+**Demo:** https://arquitecturalibros.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Qué incluye
 
-## React Compiler
+- **Portada animada:** "ARQUITECTURA" en tipografía variable que se estira con el mouse y se separa al hacer scroll, con una cota que mide la palabra en vivo.
+- **Catálogo:** búsqueda por título o autor, filtros por categoría y orden por precio o título.
+- **Ficha de libro:** descripción, ficha técnica, libros relacionados y transición animada de la tapa.
+- **Carrito:** panel lateral que se guarda aunque se recargue la página, y confirmación de pedido.
+- **Páginas:** Nosotros, confirmación de pedido y 404.
+- **Diseño adaptable:** pensado primero para celular. Accesible y respeta "reducir movimiento".
+- **Liviana:** sin servicios externos ni librerías de animación; unos 85 KB comprimidos.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Uso
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev      # desarrollo en http://localhost:5173
+npm run build    # versión final en dist/
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Personalizar
+
+| Qué | Dónde |
+| --- | --- |
+| Libros (título, autor, categoría, precio, año, páginas, descripción) | `src/data/libros.json` |
+| Tapas | `public/covers/<id>.svg` (o JPG/PNG: ver `src/data/books.js`) |
+| Tapas ilustradas de muestra | `npm run generar-tapas` |
+| Colores y tipografías | Variables al inicio de `src/index.css` |
+| Textos de portada, manifiesto y beneficios | `src/pages/Home.jsx` |
+| Nosotros y confirmación de pedido | `src/pages/Static.jsx` |
+| Contacto, redes y medios de pago | `src/components/Chrome.jsx` y `src/components/CartDrawer.jsx` |
+| Favicon e imagen para redes | `public/favicon.svg`, `public/og-image.jpg` |
+
+**Pasarela de pago:** el botón "Finalizar compra" está en `src/components/CartDrawer.jsx` (función `checkout`). Ahí se conecta Mercado Pago, Stripe, un pedido por WhatsApp o lo que use cada tienda.
+
+Los libros, autores y tapas de la demo son ficticios.
+
+---
+
+Diseño y desarrollo: Gabriela Edwin.

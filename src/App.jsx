@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useCart } from './lib/useCart';
+import { books } from './data/books';
 import { Navbar, Footer, Toast } from './components/Chrome';
 import CartDrawer from './components/CartDrawer';
 import Cursor from './components/Cursor';
@@ -32,31 +33,9 @@ function CartRoute({ onOpen }) {
 
 export default function App() {
   const cart = useCart();
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(0);
-
-  useEffect(() => {
-    // Firebase se carga en paralelo al render: el hero aparece sin esperar al SDK.
-    Promise.all([import('./firebase'), import('firebase/firestore')])
-      .then(([{ db }, { collection, getDocs }]) => getDocs(collection(db, 'books')))
-      .then((snap) =>
-        setBooks(
-          snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            // Solo libros publicables: con título y precio válido (los incompletos no se muestran)
-            .filter((b) => String(b.title ?? '').trim() && Number(b.price) > 0),
-        ),
-      )
-      .catch((err) => {
-        console.error('Error cargando libros:', err);
-        setError(true);
-      })
-      .finally(() => setLoading(false));
-  }, []);
 
   const openCart = useCallback(() => {
     setToast(null);
@@ -85,10 +64,11 @@ export default function App() {
 
       <main id="main">
         <Routes>
-          <Route path="/" element={<Home books={books} loading={loading} error={error} onAdd={addToCart} />} />
-          <Route path="/libro/:id" element={<BookDetail books={books} loading={loading} onAdd={addToCart} />} />
+          <Route path="/" element={<Home books={books} onAdd={addToCart} />} />
+          <Route path="/libro/:id" element={<BookDetail books={books} onAdd={addToCart} />} />
           <Route path="/nosotros" element={<About />} />
-          <Route path="/success" element={<Success onClear={cart.clear} onOpenCart={openCart} />} />
+          <Route path="/pedido" element={<Success />} />
+          <Route path="/success" element={<Navigate to="/" replace />} />
           <Route path="/book/:id" element={<LegacyBook />} />
           <Route path="/about" element={<Navigate to="/nosotros" replace />} />
           <Route path="/cart" element={<CartRoute onOpen={openCart} />} />
