@@ -42,7 +42,14 @@ export default function App() {
     // Firebase se carga en paralelo al render: el hero aparece sin esperar al SDK.
     Promise.all([import('./firebase'), import('firebase/firestore')])
       .then(([{ db }, { collection, getDocs }]) => getDocs(collection(db, 'books')))
-      .then((snap) => setBooks(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .then((snap) =>
+        setBooks(
+          snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            // Solo libros publicables: con título y precio válido (los incompletos no se muestran)
+            .filter((b) => String(b.title ?? '').trim() && Number(b.price) > 0),
+        ),
+      )
       .catch((err) => {
         console.error('Error cargando libros:', err);
         setError(true);
