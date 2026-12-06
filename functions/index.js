@@ -12,6 +12,7 @@ const MP_ACCESS_TOKEN = defineSecret('MP_ACCESS_TOKEN');
 
 // Orígenes a los que Mercado Pago puede devolver al cliente después del pago.
 const ALLOWED_ORIGINS = [
+  'https://arquitecturalibros.vercel.app',
   'https://archi-books.web.app',
   'https://archi-books.firebaseapp.com',
   'http://localhost:5173',
