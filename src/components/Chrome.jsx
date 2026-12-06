@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Instagram, Facebook, Twitter, ArrowUpRight } from 'lucide-react';
+import { NorthArrow, ScaleBar } from './Tools';
 
 export function Navbar({ count, onCart }) {
   const ref = useRef(null);
@@ -27,18 +28,25 @@ export function Navbar({ count, onCart }) {
   }, []);
 
   return (
+    // La barra es una regla T: el logo es el cabezal y los enlaces van sobre la hoja graduada.
     <header className="nav" ref={ref}>
-      <Link to="/" className="nav-logo" aria-label="Archi-Books, inicio">
-        Archi<span>—</span>Books<sup>®</sup>
+      <Link to="/" className="nav-logo tsq-head" aria-label="Archi-Books, inicio">
+        <span className="tsq-screw" aria-hidden="true" />
+        Archi<span className="nav-dash">—</span>Books<sup>®</sup>
+        <span className="tsq-screw" aria-hidden="true" />
       </Link>
-      <nav className="nav-links" aria-label="Principal">
-        <NavLink to="/" end>Catálogo</NavLink>
-        <NavLink to="/nosotros">Nosotros</NavLink>
-      </nav>
-      <button className="nav-cart" onClick={onCart} aria-label={`Abrir carrito, ${count} libros`}>
-        {/* key={count}: el contador "salta" cada vez que cambia */}
-        Carrito <span className="nav-count" key={count}>{count}</span>
-      </button>
+      <div className="tsq-blade">
+        <nav className="nav-links" aria-label="Principal">
+          <NavLink to="/" end>Catálogo</NavLink>
+          <NavLink to="/nosotros">Nosotros</NavLink>
+        </nav>
+        <button className="nav-cart" onClick={onCart} aria-label={`Abrir carrito, ${count} libros`}>
+          {/* key={count}: el contador "salta" cada vez que cambia */}
+          Carrito <span className="nav-count" key={count}>{count}</span>
+        </button>
+        {/* Marca de lectura: avanza sobre la escala a medida que se baja por la página */}
+        <span className="tsq-marker" aria-hidden="true" />
+      </div>
     </header>
   );
 }
@@ -109,6 +117,10 @@ export function Footer() {
       </div>
       <p className="footer-wordmark" aria-hidden="true">Archi—Books</p>
       <div className="footer-bottom">
+        <span className="footer-plan" aria-hidden="true">
+          <NorthArrow className="north" />
+          <ScaleBar className="scalebar" />
+        </span>
         <span>© {new Date().getFullYear()} Archi-Books</span>
         <span>
           Diseño y Desarrollo por <strong>Gabriela Edwin</strong>

@@ -3,6 +3,7 @@ import { ArrowDown, Search } from 'lucide-react';
 import KineticWord from '../components/KineticWord';
 import BookCard, { CardSkeleton } from '../components/BookCard';
 import { Marquee } from '../components/Chrome';
+import { Lamp, SetSquare, Compass, Fineliner } from '../components/Tools';
 
 const MANIFESTO =
   'Un buen libro de arquitectura no se lee: se habita. Seleccionamos textos que ordenan la mirada, desarman certezas y vuelven a levantar el oficio desde sus cimientos.';
@@ -40,11 +41,35 @@ export default function Home({ books, loading, error, onAdd }) {
       <title>Archi-Books | Librería de Arquitectura</title>
 
       <section className="hero" ref={heroRef}>
-        <div className="hero-meta">
-          <span>Librería de arquitectura</span>
-          <span className="hide-sm">Buenos Aires — AR</span>
-          <span>Teoría · Proyecto · Ciudad</span>
+        {/* Cajetín: el rótulo de una lámina de planos */}
+        <dl className="hero-meta cajetin">
+          <div>
+            <dt>Proyecto</dt>
+            <dd>Archi-Books</dd>
+          </div>
+          <div className="hide-sm">
+            <dt>Tema</dt>
+            <dd>Librería de arquitectura</dd>
+          </div>
+          <div className="hide-sm">
+            <dt>Ubicación</dt>
+            <dd>Buenos Aires — AR</dd>
+          </div>
+          <div>
+            <dt>Escala</dt>
+            <dd>1:1</dd>
+          </div>
+          <div>
+            <dt>Lámina</dt>
+            <dd>A-01</dd>
+          </div>
+        </dl>
+
+        <div className="hero-lamp" aria-hidden="true">
+          <Lamp className="lamp" />
+          <span className="lamp-light" />
         </div>
+        <SetSquare className="hero-square" />
 
         <KineticWord lines={['ARQUI', 'TECTURA']} trackRef={heroRef} />
 
@@ -72,6 +97,11 @@ export default function Home({ books, loading, error, onAdd }) {
       <Marquee />
 
       <section className="catalog" id="catalogo">
+        {/* Una microfibra traza la línea a medida que se baja por la página */}
+        <div className="pen-line" aria-hidden="true">
+          <span className="pen-ink" />
+          <Fineliner className="pen" />
+        </div>
         <header className="section-head">
           <h2 className="display reveal">
             Catálogo
@@ -138,6 +168,7 @@ export default function Home({ books, loading, error, onAdd }) {
       </section>
 
       <section className="manifesto" aria-label="Manifiesto">
+        <Compass className="manifesto-compass" />
         <p className="eyebrow">Manifiesto</p>
         <p className="manifesto-text">
           {MANIFESTO.split(' ').map((w, i) => (

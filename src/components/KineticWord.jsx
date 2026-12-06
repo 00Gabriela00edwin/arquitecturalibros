@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react';
  */
 export default function KineticWord({ lines, trackRef }) {
   const rootRef = useRef(null);
+  const labelRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -55,12 +56,30 @@ export default function KineticWord({ lines, trackRef }) {
     };
   }, [trackRef]);
 
+  // Cota viva: mide el ancho real de la primera línea mientras las letras se estiran.
+  useEffect(() => {
+    const track = rootRef.current?.querySelector('.kw-track');
+    const label = labelRef.current;
+    if (!track || !label || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(([entry]) => {
+      const meters = entry.contentRect.width / 100;
+      label.textContent = `${meters.toFixed(2).replace('.', ',')} m`;
+    });
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, []);
+
   let index = 0;
   return (
     <h1 className="kw" ref={rootRef} aria-label={lines.join('')}>
       {lines.map((line, li) => (
         <span className="kw-line" key={li} aria-hidden="true">
           <span className="kw-track">
+            {li === 0 && (
+              <span className="kw-dim">
+                <span className="kw-dim-label" ref={labelRef} />
+              </span>
+            )}
             {[...line].map((ch, ci) => (
               <span className="kw-letter" key={ci} style={{ '--i': index++ }}>
                 {ch}
