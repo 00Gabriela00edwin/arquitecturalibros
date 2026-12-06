@@ -1818,3 +1818,108 @@
     width: 110px;
   }
 }
+
+/* ---------- Plomada: indicador de scroll ---------- */
+.plumb {
+  position: fixed;
+  top: 0;
+  right: max(2px, calc(var(--pad) / 2 - 10px));
+  z-index: 90;
+  width: 20px;
+  height: 100svh;
+  pointer-events: none;
+  touch-action: none;
+}
+.plumb-nail {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0dcd3, #55524c);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.plumb-pendulum {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.plumb-thread {
+  width: 1px;
+  height: 84px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(236, 232, 223, 0.55); /* se ve también sobre fondo oscuro */
+}
+.plumb-bob {
+  position: relative;
+  width: 18px;
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 4px 4px rgba(17, 17, 16, 0.3));
+  transition: scale 0.3s var(--ease);
+}
+.plumb-bob svg {
+  display: block;
+  width: 100%;
+}
+.plumb-bob:hover,
+.plumb.is-dragging .plumb-bob {
+  scale: 1.2;
+}
+.plumb.is-dragging .plumb-bob {
+  cursor: grabbing;
+}
+/* Cota de nivel, como en un corte */
+.plumb-level {
+  position: absolute;
+  top: 6px;
+  right: calc(100% + 8px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 5px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity 0.4s, translate 0.4s var(--ease);
+}
+.plumb.is-active .plumb-level,
+.plumb-bob:hover .plumb-level {
+  opacity: 0.92;
+  translate: 0 0;
+}
+.plumb-level::before {
+  content: '';
+  border: 4px solid transparent;
+  border-top: 6px solid var(--accent);
+  border-bottom: 0;
+}
+
+/* En escritorio la plomada reemplaza a la barra de scroll (se puede arrastrar) */
+@media (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .plumb-level {
+    display: none;
+  }
+}

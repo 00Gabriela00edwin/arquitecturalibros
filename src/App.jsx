@@ -4,6 +4,7 @@ import { useCart } from './lib/useCart';
 import { Navbar, Footer, Toast } from './components/Chrome';
 import CartDrawer from './components/CartDrawer';
 import Cursor from './components/Cursor';
+import Plumb from './components/Plumb';
 import Home from './pages/Home';
 import BookDetail from './pages/BookDetail';
 import { About, Success } from './pages/Static';
@@ -79,6 +80,7 @@ export default function App() {
       <a href="#main" className="skip">Saltar al contenido</a>
       <ScrollToTop />
       <Cursor />
+      <Plumb />
       <Navbar count={cart.count} onCart={openCart} />
 
       <main id="main">
