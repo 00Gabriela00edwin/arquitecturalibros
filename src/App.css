@@ -545,6 +545,13 @@
 .kw-line:first-child .kw-letter:last-child {
   color: var(--accent);
 }
+/* En pantallas táctiles la ola respira dos veces y queda quieta: animar el ancho de la fuente
+   recalcula el layout en cada cuadro, y en un celular eso traba el scroll y gasta batería. */
+@media (pointer: coarse) {
+  .kw-letter {
+    animation-iteration-count: 1, 2;
+  }
+}
 /* Con mouse encima, manda el cursor (JS) en lugar de la ola automática */
 .kw.is-tracking .kw-letter {
   animation: rise 1.2s var(--ease) calc(var(--i) * 55ms) both;
