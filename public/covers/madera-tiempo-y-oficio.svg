@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<rect width="600" height="800" fill="#a86f3d"/>
+<rect x="0" y="0" width="18" height="800" fill="#f3e9dc" opacity="0.12"/>
+<g font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" fill="#f3e9dc">
+<text x="56" y="62" font-size="15" font-weight="700" letter-spacing="3" opacity="0.75">CONSTRUCCIÓN</text>
+<g font-weight="800" letter-spacing="-1"><text x="56" y="120" font-size="52">MADERA,</text><text x="56" y="169.4" font-size="52">TIEMPO Y</text><text x="56" y="218.8" font-size="52">OFICIO</text></g>
+<rect x="60" y="270" width="420" height="54" fill="#f3e9dc"/><path d="M90 297 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/><rect x="120" y="336" width="390" height="54" fill="#f3e9dc"/><path d="M150 363 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/><rect x="60" y="402" width="420" height="54" fill="#f3e9dc"/><path d="M90 429 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/><rect x="120" y="468" width="390" height="54" fill="#f3e9dc"/><path d="M150 495 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/><rect x="60" y="534" width="420" height="54" fill="#f3e9dc"/><path d="M90 561 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/><rect x="120" y="600" width="390" height="54" fill="#f3e9dc"/><path d="M150 627 q60 -16 120 0 t120 0" fill="none" stroke="#111110" stroke-width="3" opacity="0.7"/>
+<text x="56" y="740" font-size="24" font-weight="400" font-style="italic">Joaquín Etcheverri</text>
+<line x1="56" y1="700" x2="544" y2="700" stroke="#f3e9dc" stroke-width="2" opacity="0.5"/>
+</g>
+</svg>

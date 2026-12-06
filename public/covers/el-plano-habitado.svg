@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<rect width="600" height="800" fill="#8fa58a"/>
+<rect x="0" y="0" width="18" height="800" fill="#111110" opacity="0.12"/>
+<g font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" fill="#111110">
+<text x="56" y="62" font-size="15" font-weight="700" letter-spacing="3" opacity="0.75">PROYECTO</text>
+<g font-weight="800" letter-spacing="-1"><text x="56" y="120" font-size="60">EL PLANO</text><text x="56" y="177" font-size="60">HABITADO</text></g>
+<g fill="none" stroke="#111110" stroke-width="8"><rect x="80" y="270" width="440" height="380"/><path d="M80 470 H260 M260 270 V560 M260 560 H520 M390 270 V430 M390 430 H520"/></g><rect x="268" y="278" width="114" height="274" fill="#ece8df" opacity="0.9"/><path d="M150 470 a60 60 0 0 1 60 -60" fill="none" stroke="#111110" stroke-width="4"/>
+<text x="56" y="740" font-size="24" font-weight="400" font-style="italic">Federico Ilundain</text>
+<line x1="56" y1="700" x2="544" y2="700" stroke="#111110" stroke-width="2" opacity="0.5"/>
+</g>
+</svg>

@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { price, coverName, pad2 } from '../lib/format';
+import { price, coverName } from '../lib/format';
 
 export default function BookCard({ book, index, onAdd }) {
   return (
     <article className="card" style={{ '--d': `${(index % 4) * 60}ms` }}>
       <Link to={`/libro/${book.id}`} viewTransition className="card-cover" data-cursor="view" aria-label={`Ver ${book.title}`}>
-        <span className="card-num">N°{pad2(index + 1)}</span>
         {book.img ? (
           <img
             src={book.img}

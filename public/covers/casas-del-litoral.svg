@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<rect width="600" height="800" fill="#1f3a5f"/>
+<rect x="0" y="0" width="18" height="800" fill="#ece8df" opacity="0.12"/>
+<g font-family="'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" fill="#ece8df">
+<text x="56" y="62" font-size="15" font-weight="700" letter-spacing="3" opacity="0.75">HISTORIA</text>
+<g font-weight="800" letter-spacing="-1"><text x="56" y="120" font-size="60">CASAS DEL</text><text x="56" y="177" font-size="60">LITORAL</text></g>
+<path d="M150 420 L300 300 L450 420 Z" fill="#ff4f00"/><rect x="170" y="420" width="260" height="120" fill="#ece8df"/><rect x="190" y="540" width="12" height="70" fill="#ece8df"/><rect x="260" y="540" width="12" height="70" fill="#ece8df"/><rect x="340" y="540" width="12" height="70" fill="#ece8df"/><rect x="410" y="540" width="12" height="70" fill="#ece8df"/><path d="M60 600 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#ece8df" stroke-width="5" opacity="1"/><path d="M60 630 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#ece8df" stroke-width="5" opacity="0.7"/><path d="M60 660 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#ece8df" stroke-width="5" opacity="0.4"/>
+<text x="56" y="740" font-size="24" font-weight="400" font-style="italic">Bruno Achával Lenz</text>
+<line x1="56" y1="700" x2="544" y2="700" stroke="#ece8df" stroke-width="2" opacity="0.5"/>
+</g>
+</svg>

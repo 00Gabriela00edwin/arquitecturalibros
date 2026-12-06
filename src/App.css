@@ -626,16 +626,6 @@
   transform: rotateY(-16deg) translateX(4%) scale(1.03);
   box-shadow: -10px 0 18px -10px rgba(0, 0, 0, 0.45), 0 30px 40px -16px rgba(0, 0, 0, 0.45);
 }
-.card-num {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.85rem;
-  z-index: 1;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
 .card-placeholder {
   display: grid;
   place-items: center;
@@ -776,11 +766,6 @@
 .pillar {
   padding-top: 1.25rem;
   border-top: 1.5px solid var(--ink);
-}
-.pillar-num {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
 }
 .pillar h3 {
   margin: 1.5rem 0 0.75rem;

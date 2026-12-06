@@ -1,0 +1,122 @@
+[
+  {
+    "id": "hormigon-y-silencio",
+    "title": "Hormigón y silencio",
+    "author": "Inés Valdora",
+    "category": "Teoría",
+    "price": 28500,
+    "year": 2024,
+    "pages": 312,
+    "desc": "Un ensayo sobre la materia como lenguaje. Valdora recorre obras de hormigón visto para preguntarse qué dice un muro cuando no dice nada, y por qué el silencio sigue siendo la decisión más difícil del proyecto."
+  },
+  {
+    "id": "la-ciudad-porosa",
+    "title": "La ciudad porosa",
+    "author": "Tomás Ferrandi",
+    "category": "Urbanismo",
+    "price": 31900,
+    "year": 2023,
+    "pages": 368,
+    "desc": "Patios, pasajes, galerías y umbrales: los espacios intermedios que hacen habitable una ciudad. Un manual para leer el tejido urbano desde sus huecos y no desde sus llenos."
+  },
+  {
+    "id": "umbrales",
+    "title": "Umbrales",
+    "author": "Clara Mendívil",
+    "category": "Teoría",
+    "price": 22400,
+    "year": 2022,
+    "pages": 196,
+    "desc": "Diecinueve textos breves sobre puertas, zaguanes, escalones y bordes. Una reflexión poética y precisa sobre el momento exacto en que se entra a la arquitectura."
+  },
+  {
+    "id": "manual-de-luz-natural",
+    "title": "Manual de luz natural",
+    "author": "Estudio Paralelo",
+    "category": "Proyecto",
+    "price": 35800,
+    "year": 2025,
+    "pages": 284,
+    "desc": "Estrategias de iluminación natural explicadas con cortes, diagramas solares y 40 casos construidos. Una herramienta de consulta para el tablero, del aventanamiento a la luz cenital."
+  },
+  {
+    "id": "casas-del-litoral",
+    "title": "Casas del litoral",
+    "author": "Bruno Achával Lenz",
+    "category": "Historia",
+    "price": 42000,
+    "year": 2021,
+    "pages": 420,
+    "desc": "Un relevamiento de la vivienda ribereña del siglo XX: galerías, palafitos y casas chorizo adaptadas al río. Con planos redibujados y fotografías de archivo."
+  },
+  {
+    "id": "tectonica-minima",
+    "title": "Tectónica mínima",
+    "author": "Lucía Arrieta Noble",
+    "category": "Construcción",
+    "price": 26700,
+    "year": 2024,
+    "pages": 248,
+    "desc": "Cómo se unen las cosas. Un repertorio de detalles constructivos esenciales —encuentros, apoyos, juntas— dibujados a escala y explicados desde la lógica del material."
+  },
+  {
+    "id": "el-plano-habitado",
+    "title": "El plano habitado",
+    "author": "Federico Ilundain",
+    "category": "Proyecto",
+    "price": 24900,
+    "year": 2020,
+    "pages": 232,
+    "desc": "Una lectura de la planta como documento de vida: recorridos, privacidad, luz y uso. Treinta plantas comentadas para aprender a proyectar desde lo cotidiano."
+  },
+  {
+    "id": "paisajes-operativos",
+    "title": "Paisajes operativos",
+    "author": "Renata Solís Brandt",
+    "category": "Paisaje",
+    "price": 33500,
+    "year": 2023,
+    "pages": 304,
+    "desc": "Infraestructura verde, agua y suelo como materia de proyecto. Un panorama del paisajismo contemporáneo que trabaja con procesos en lugar de imágenes."
+  },
+  {
+    "id": "madera-tiempo-y-oficio",
+    "title": "Madera, tiempo y oficio",
+    "author": "Joaquín Etcheverri",
+    "category": "Construcción",
+    "price": 29900,
+    "year": 2022,
+    "pages": 276,
+    "desc": "De la carpintería tradicional a la madera laminada. Sistemas, uniones y obras explicadas por un constructor que piensa como arquitecto."
+  },
+  {
+    "id": "interiores-lentos",
+    "title": "Interiores lentos",
+    "author": "Mara Quiroga Wells",
+    "category": "Interiorismo",
+    "price": 27300,
+    "year": 2025,
+    "pages": 224,
+    "desc": "Espacios que se disfrutan sin apuro: textura, proporción, luz tenue y objetos que envejecen bien. Un libro sobre el interiorismo como práctica de cuidado."
+  },
+  {
+    "id": "breve-historia-del-muro",
+    "title": "Breve historia del muro",
+    "author": "Ernesto Valcárcel",
+    "category": "Historia",
+    "price": 21800,
+    "year": 2019,
+    "pages": 188,
+    "desc": "Del adobe al muro cortina: cinco mil años de arquitectura contados a través de su elemento más elemental. Ameno, riguroso y lleno de dibujos."
+  },
+  {
+    "id": "dibujar-para-pensar",
+    "title": "Dibujar para pensar",
+    "author": "Paula Strada",
+    "category": "Proyecto",
+    "price": 19900,
+    "year": 2024,
+    "pages": 172,
+    "desc": "Croquis, cortes y axonometrías como herramientas de pensamiento, no de presentación. Ejercicios prácticos para estudiantes y profesionales que quieren volver a dibujar."
+  }
+]

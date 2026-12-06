@@ -3,7 +3,6 @@ import { ArrowDown, Search } from 'lucide-react';
 import KineticWord from '../components/KineticWord';
 import BookCard, { CardSkeleton } from '../components/BookCard';
 import { Marquee } from '../components/Chrome';
-import { pad2 } from '../lib/format';
 
 const MANIFESTO =
   'Un buen libro de arquitectura no se lee: se habita. Seleccionamos textos que ordenan la mirada, desarman certezas y vuelven a levantar el oficio desde sus cimientos.';
@@ -44,7 +43,7 @@ export default function Home({ books, loading, error, onAdd }) {
         <div className="hero-meta">
           <span>Librería de arquitectura</span>
           <span className="hide-sm">Buenos Aires — AR</span>
-          <span>{loading ? '—' : pad2(books.length)} títulos en catálogo</span>
+          <span>Teoría · Proyecto · Ciudad</span>
         </div>
 
         <KineticWord lines={['ARQUI', 'TECTURA']} trackRef={heroRef} />
@@ -75,7 +74,7 @@ export default function Home({ books, loading, error, onAdd }) {
       <section className="catalog" id="catalogo">
         <header className="section-head">
           <h2 className="display reveal">
-            Catálogo<sup>{loading ? '' : pad2(visible.length)}</sup>
+            Catálogo
           </h2>
           <p className="section-intro reveal">
             Teoría y práctica arquitectónica, seleccionada por arquitectos. Cada título está elegido por lo que
@@ -149,12 +148,11 @@ export default function Home({ books, loading, error, onAdd }) {
 
       <section className="pillars">
         {[
-          ['01', 'Curaduría', 'Un colectivo de arquitectos y diseñadores elige cada título del catálogo.'],
-          ['02', 'Pago seguro', 'Pagás con Mercado Pago: tarjetas, transferencia o dinero en cuenta.'],
-          ['03', 'Asesoramiento', '¿Buscás algo puntual para tu tesis o tu estudio? Escribinos y te orientamos.'],
-        ].map(([n, t, d]) => (
-          <article key={n} className="pillar reveal">
-            <span className="pillar-num">{n}</span>
+          ['Curaduría', 'Un colectivo de arquitectos y diseñadores elige cada título del catálogo.'],
+          ['Pago seguro', 'Pagás con Mercado Pago: tarjetas, transferencia o dinero en cuenta.'],
+          ['Asesoramiento', '¿Buscás algo puntual para tu tesis o tu estudio? Escribinos y te orientamos.'],
+        ].map(([t, d]) => (
+          <article key={t} className="pillar reveal">
             <h3>{t}</h3>
             <p>{d}</p>
           </article>
